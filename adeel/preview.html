@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Preview</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Alex+Brush&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#222;font-family:"Cormorant Garamond",Georgia,serif;font-variant-numeric:lining-nums}
+#card{position:relative;width:1200px;height:630px;overflow:hidden;background:radial-gradient(ellipse at 30% 20%,#24407a,#0f1f45 55%,#070e22 100%)}
+.left{position:absolute;left:0;top:0;bottom:0;width:740px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#fff3d6}
+#art{position:absolute;right:0;top:0;width:460px;height:630px}
+.frame{position:absolute;inset:18px;border:2px solid #c9a24b;pointer-events:none}
+.kicker{font-size:26px;letter-spacing:.34em;text-transform:uppercase;color:#f6dc9a;font-weight:700}
+.script{font-family:"Alex Brush",cursive;font-size:100px;line-height:1.05;margin:6px 0;background:linear-gradient(100deg,#c9a24b,#f6dc8e 35%,#fff6d0 50%,#f6dc8e 65%,#c9a24b);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;padding:0 .1em}
+.weds{font-size:22px;letter-spacing:.4em;text-transform:uppercase;color:#f6dc9a;font-weight:700;margin:2px 0}
+.line{width:240px;height:2px;background:#c9a24b;margin:26px 0 20px}
+.date{font-size:34px;font-weight:700;letter-spacing:.03em}
+.sub{font-size:25px;color:#d9ad4a;margin-top:10px;font-weight:600}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><defs>
+  <radialGradient id="gIvory" cx=".5" cy="1" r="1"><stop offset="0" stop-color="#dcc597"/><stop offset=".55" stop-color="#efe0bd"/><stop offset="1" stop-color="#fffaf0"/></radialGradient>
+  <radialGradient id="gChamp" cx=".5" cy="1" r="1"><stop offset="0" stop-color="#c9a45f"/><stop offset=".55" stop-color="#e3c88a"/><stop offset="1" stop-color="#f6e6c0"/></radialGradient>
+  <radialGradient id="gSlate" cx=".5" cy="1" r="1"><stop offset="0" stop-color="#2c4a85"/><stop offset=".55" stop-color="#5f80b8"/><stop offset="1" stop-color="#b4c6e6"/></radialGradient>
+  <linearGradient id="gSage" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9db8aa"/><stop offset="1" stop-color="#5f7f70"/></linearGradient>
+</defs></svg>
+<div id="card">
+  <div class="left">
+    <div class="kicker">Wedding Invitation</div>
+    <div class="script" style="margin-top:16px">Adeel Ahmad</div>
+    <div class="weds">Weds</div>
+    <div class="script">Amina Younis</div>
+    <div class="line"></div>
+    <div class="date">Barat 2 January · Valima 4 January 2027</div>
+    <div class="sub">Tap the link to open your invitation</div>
+  </div>
+  <svg id="art" viewBox="0 0 460 630"></svg>
+  <div class="frame"></div>
+</div>
+<script>
+const peony=(x,y,r,g)=>{let s=`<g transform="translate(${x} ${y})">`;
+  [[8,.5,.42,.58,0],[7,.36,.34,.46,20],[6,.2,.27,.36,10]].forEach(([n,d,rx,ry,off])=>{for(let i=0;i<n;i++)s+=`<ellipse cx="0" cy="${-r*d}" rx="${r*rx}" ry="${r*ry}" fill="url(#${g})" stroke="rgba(120,95,50,.32)" stroke-width=".8" transform="rotate(${i*360/n+off})"/>`});
+  s+=`<circle r="${r*.17}" fill="#f6d9a0" stroke="#d9ad4a" stroke-width=".8"/>`;return s+"</g>"};
+const sprig=(x,y,len,ang)=>{const rad=ang*Math.PI/180,ex=x+Math.sin(rad)*len,ey=y-Math.cos(rad)*len;
+  let s=`<path d="M${x} ${y}L${ex} ${ey}" stroke="#5f7f70" stroke-width="2.4" fill="none"/>`;const n=Math.floor(len/20);
+  for(let i=1;i<=n;i++){const t=i/(n+1),px=x+(ex-x)*t,py=y+(ey-y)*t,la=ang+(i%2?62:-62),lr=la*Math.PI/180,cx=px+Math.sin(lr)*12,cy=py-Math.cos(lr)*12;
+    s+=`<ellipse cx="${cx}" cy="${cy}" rx="10" ry="15" fill="url(#gSage)" stroke="#4f6e60" stroke-width=".7" transform="rotate(${la} ${cx} ${cy})"/>`}
+  return s};
+let g="";
+[[-62,340],[-38,320],[-16,280],[8,210]].forEach(([a,l])=>g+=sprig(430,640,l,a));
+g+=peony(290,300,104,"gIvory")+peony(385,160,66,"gChamp")+peony(215,445,72,"gChamp")+peony(350,450,54,"gSlate")+peony(240,175,42,"gIvory");
+document.getElementById("art").innerHTML=g;
+</script>
+</body>
+</html>
